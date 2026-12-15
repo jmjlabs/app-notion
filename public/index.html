@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>app-notion | @jmjlabs Hierarchical Block &amp; Knowledge Graph Engine</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-grid">
+    <aside class="sidebar">
+      <div class="brand">
+        <span class="badge">jmjlabs</span>
+        <h1>app-notion</h1>
+      </div>
+
+      <input id="quick-search" type="search" placeholder="Search workspace (Ctrl+K)..." aria-label="Search Workspace" />
+      <div id="search-results" class="search-dropdown" style="display:none"></div>
+
+      <div class="sidebar-actions">
+        <button id="new-root-btn" type="button" class="btn-primary">+ Root Page</button>
+        <button id="new-child-btn" type="button" class="btn-outline">+ Subpage</button>
+      </div>
+
+      <div class="tree-section">
+        <div class="section-label">WORKSPACE PAGES</div>
+        <div id="page-tree" class="tree-list"></div>
+      </div>
+
+      <div class="tree-section">
+        <div class="section-label">TRASH</div>
+        <div id="trash-list" class="tree-list"></div>
+      </div>
+    </aside>
+
+    <main class="doc-pane">
+      <header class="doc-topbar">
+        <nav id="breadcrumbs" class="breadcrumbs"></nav>
+        <div class="doc-actions">
+          <button id="undo-btn" type="button" class="btn-outline">Undo</button>
+          <button id="redo-btn" type="button" class="btn-outline">Redo</button>
+          <button id="export-md-btn" type="button" class="btn-outline">Export .md</button>
+          <button id="trash-page-btn" type="button" class="btn-outline">Trash Page</button>
+        </div>
+      </header>
+
+      <article class="editor-canvas">
+        <input id="page-title-input" class="page-title-input" type="text" placeholder="Untitled Page" />
+        <div class="slash-hint">
+          Slash commands: <code>/h1</code> <code>/h2</code> <code>/h3</code> <code>/todo</code> <code>/bullet</code> <code>/quote</code> <code>/code</code> <code>/callout</code> <code>/hr</code> &middot; Link pages via <code>[[Page Title]]</code>
+        </div>
+
+        <div id="blocks-container" class="blocks-container"></div>
+
+        <div class="add-block-bar">
+          <button id="append-block-btn" type="button" class="btn-outline">+ Add Block</button>
+        </div>
+
+        <section class="backlinks-panel" id="backlinks-panel">
+          <div class="section-label">INCOMING BACKLINKS</div>
+          <div id="backlinks-list"></div>
+        </section>
+      </article>
+    </main>
+  </div>
+  <script type="module" src="./main.js"></script>
+</body>
+</html>
